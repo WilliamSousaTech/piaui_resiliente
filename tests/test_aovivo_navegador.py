@@ -363,7 +363,7 @@ def test_tabela_abre_e_fica_acessivel_por_teclado(abrir):
     assert regiao.is_visible() and regiao.get_attribute("tabindex") == "0" and regiao.get_attribute("role") == "region"
     assert "sem dado" not in texto(s, "#aoCorpo")                                  # mock completo: nenhum buraco
     primeira = s.pg.locator("#aoCorpo tr").first.inner_text()
-    assert re.search(r"[a-zç]{3} \d{2}/\d{2}\s+[\d,]+\s+estimado pelo modelo", primeira)
+    assert re.search(r"[a-zçáéíóúâêô]{3} \d{2}/\d{2}\s+[\d,]+\s+estimado pelo modelo", primeira)
 
 
 def test_dia_sem_dado_aparece_como_buraco_nunca_como_zero(abrir):
